@@ -1,0 +1,2 @@
+# Privacy design (planned)
+Request microphone and location only when needed. Explain whether audio leaves the device before capture. Obtain mosque/speaker permission where required. No background recording, no raw audio retention by default, no advertising or analytics by default. Allow manual location and deletion of saved transcripts. Cloud processing requires a clear disclosure and consent. Machine translations may contain errors; consult the original sermon or a qualified speaker for religious interpretation. This is a design document, not a published privacy policy.
