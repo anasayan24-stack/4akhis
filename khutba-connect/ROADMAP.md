@@ -1,0 +1,6 @@
+# Release gates
+1. Implement explicit microphone consent and streaming speech-to-text through a secured backend. Benchmark all ten languages; unsupported languages must not be silently substituted. Translate incremental finalized segments into German, preserve ordering and mark uncertainty. Never embed API keys in the app.
+2. Add prayer time calculation with configurable method, Hanafi Asr, timezone and high-latitude rules. Compare with local mosque calendars. Schedule opt-in local reminders; missing check-in is not proof of missing prayer.
+3. Add local sermon text archive, explicit save/delete/export, no raw audio retention by default. Obtain speaker permission before recording. Review provider processing and privacy requirements.
+4. Add WidgetKit extension and App Group shared data. Use reviewed neutral phrase allowlist for lock screen, no sacred names or scripture. User approval for sermon-derived impulses. Use timeline entries; no continuous background execution assumption.
+5. Test on real iPhones, microphone interruptions, offline state, accessibility, timezone changes, translation accuracy, privacy and deletion. Publish through TestFlight then App Store Connect. No claim of religious authority.
