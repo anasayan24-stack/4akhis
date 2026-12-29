@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: fourakhis-beta
+    runtime: node
+    rootDir: backend
+    buildCommand: node --version
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: BETA_TOKEN
+        generateValue: true
+      - key: DAILY_AUDIO_SECONDS
+        value: "3600"
+      - key: TRANSCRIBE_MODEL
+        value: whisper-1
+      - key: TRANSLATION_MODEL
+        value: gpt-6-luna

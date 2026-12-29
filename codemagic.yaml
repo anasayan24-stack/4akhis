@@ -1,0 +1,53 @@
+workflows:
+  ios-check:
+    name: 4akhis – iOS Kompilierung (ohne Signierung)
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Xcode-Projekt erzeugen
+        script: |
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate
+      - name: App und Widgets kompilieren
+        script: |
+          set -o pipefail
+          xcodebuild -project FourAkhis.xcodeproj -scheme FourAkhis -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tee build-check.log
+      - name: Backend prüfen
+        script: |
+          cd backend && npm test
+    artifacts:
+      - build-check.log
+  ios-testflight:
+    name: 4akhis – Signierter TestFlight Build
+    max_build_duration: 45
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: fourakhis
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: de.anasayan.fourakhis
+    scripts:
+      - name: Generate project
+        script: |
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate
+      - name: Apply profiles (App and Widget)
+        script: xcode-project use-profiles
+      - name: Unique build number
+        script: |
+          cd "$CM_BUILD_DIR"
+          agvtool new-version -all "${PROJECT_BUILD_NUMBER:-1}"
+      - name: Build signed IPA
+        script: |
+          xcode-project build-ipa --project FourAkhis.xcodeproj --scheme FourAkhis
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
